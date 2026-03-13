@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Global Dark-Mode Design Tokens
+ * ─────────────────────────────────────────────────────────
+ * bg-gray-950  (#030712)  → tiefster Hintergrund (App-Root)
+ * bg-gray-900  (#111827)  → Karten / Panels
+ * bg-gray-800  (#1f2937)  → Inputs, leicht erhöhte Flächen
+ * bg-gray-700  (#374151)  → Hover-States, Borders raised
+ * text-gray-100           → primärer Text
+ * text-gray-400           → sekundärer / muted Text
+ * ink-600 / ink-500       → Akzentfarbe (lila)
+ *
+ * Ausnahme: BodyMap-Container → heller Hintergrund (#f5f3f0)
+ * für optimale SVG-Silhouetten-Lesbarkeit
+ * ─────────────────────────────────────────────────────────
+ */
+
+@layer base {
+  html { color-scheme: dark; }
+
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  * { @apply box-border; }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-gray-50 font-semibold;
+  }
+
+  input, textarea, select {
+    @apply bg-gray-800 border border-gray-700 text-gray-100
+           placeholder-gray-500 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-ink-500 focus:border-transparent
+           transition-colors duration-150;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-xl font-semibold text-sm
+           bg-ink-600 hover:bg-ink-500 active:bg-ink-700
+           text-white shadow-lg shadow-ink-900/40
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
+           focus:outline-none focus:ring-2 focus:ring-ink-400 focus:ring-offset-2 focus:ring-offset-gray-950;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg font-medium text-sm
+           bg-gray-800 hover:bg-gray-700 active:bg-gray-900
+           text-gray-200 border border-gray-700 hover:border-gray-600
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-950;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-3 py-1.5 rounded-lg font-medium text-sm
+           text-gray-400 hover:text-gray-100 hover:bg-gray-800
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-gray-600;
+  }
+
+  /* ── Cards / Panels ──────────────────────────────────── */
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl p-5;
+  }
+
+  .card-elevated {
+    @apply bg-gray-800 border border-gray-700 rounded-2xl p-5;
+  }
+
+  /* ── Body-Map spezifisch ──────────────────────────────
+     Heller Hintergrund für optimale SVG-Silhouetten-Usability
+  ─────────────────────────────────────────────────────── */
+  .body-map-canvas {
+    background-color: #f5f3f0;
+    @apply rounded-2xl border-2 border-gray-200 shadow-inner;
+  }
+
+  /* ── Typografie-Hilfeklassen ─────────────────────────── */
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-widest text-gray-400 mb-3;
+  }
+
+  .label-muted {
+    @apply text-sm text-gray-400;
+  }
+
+  /* ── Toggle-Chip (z.B. Stil-Auswahl) ────────────────── */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium
+           bg-gray-800 border border-gray-700 text-gray-300
+           cursor-pointer select-none transition-all duration-150
+           hover:border-ink-500 hover:text-gray-100;
+  }
+
+  .chip-active {
+    @apply bg-ink-900/60 border-ink-500 text-ink-200
+           shadow-sm shadow-ink-900/50;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────── */
+  .input-dark {
+    @apply w-full px-4 py-2.5 bg-gray-800 border border-gray-700
+           text-gray-100 placeholder-gray-500 rounded-xl
+           focus:outline-none focus:ring-2 focus:ring-ink-500 focus:border-transparent
+           transition-colors duration-150;
+  }
+
+  .textarea-dark {
+    @apply w-full px-4 py-3 bg-gray-800 border border-gray-700
+           text-gray-100 placeholder-gray-500 rounded-xl resize-none
+           focus:outline-none focus:ring-2 focus:ring-ink-500 focus:border-transparent
+           transition-colors duration-150 leading-relaxed;
+  }
+
+  /* ── Divider ─────────────────────────────────────────── */
+  .divider {
+    @apply border-t border-gray-800 my-5;
+  }
+
+  /* ── Badge ───────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium
+           bg-gray-800 text-gray-300 border border-gray-700;
+  }
+
+  .badge-accent {
+    @apply bg-ink-900/50 text-ink-300 border-ink-700;
+  }
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* ── Skeleton Loading Animation ─────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+  @apply rounded-xl;
+}
+
